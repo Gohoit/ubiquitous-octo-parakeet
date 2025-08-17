@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <script>
+    async function decryptAndRedirect() {
+      const encrypted = "hDx2888AGisfQiOaUB0fIs/T3p9GQWyVcNwWngbwlKYVgbFvVD1UIksxP+TQptp9PUBmqBiO1j+qwVCsaJqofaoH86QJ3duskWF/HaWy8vRRKgTLlNLldyEvQ+Q+Cs17gJ591ywnl4e09xWQv+VhpGJIu8Kc68/PgPbZWx+0HnoFSsnOQm5VRm2H0GijJVx3UTqbMzZWDzKu9vN19SjH9wfQ118MAwVTs/ZOMGcXCR2EW4VRUvOKCAIXGs+F0+ocFmBGzTn7Up0M/thZZkiyyQ7qeyYXIWVyJhZKW8mBd2716HOOlQEEDoAH3OOsG4oRBE2DEYgn7LnRrLPVr8WmvIFYO6H4fXiEi2U0qO2hwh9a4WD4xT+ynXwxDOn/XUMWWmCVUuBQ6ZSoV6cpIIVnmEtN4echpezZe5EjJOhkD10wMxxK49uEQe/a1sVo9OHHwiXXcLG2Ju6fS+30cHoWtTzsU6QYdtzIiJD8Htbdn76lMD8UfEEOxUERBjiGLa3t6Ll2rlneTqfaC0VdDQff8ek5NcoWBz0B5h+NgMGNE+V2sFw9lqb5fHR2N+jqVN9ewpI82Xe+INJHIPHZYVPns+jVPbui5iMdwBE0A3zAaEOMvbzPYRfJ5ZkS8NEFURufnC4AAqMgq2iQqjnjMST0eheAvmuaFlJtRkfYL0A4xFIwUlScKn82HOSibk1wqCUIUEXlOt3CJYxmcn49DLqnjc8fc2F74LAmXTZ5L9cOrxDiG/Utdi86JFuwV3bebNtu/UcS2HNyo9aXcFoB+Gffh80Vfopht9IkywxLg6RkP+WrVpOdwG8RJzZYqa5oyrf5/MX85TMpz0zZcMXLjLFmw6hkQ06NaS7COLqlF7Ht0v29CLyJamVWM5OqLHV/dcpFI8Agp37rgzZAw65Bh0wK5VMtyz9fVc+gO1H/nSxKdE6rZkMidy2p0gAKMXZUZMkOTNvhd7nP5ZpiU7bMI1Qo6nxges4F0zQdZowOGt03knvKu+G5n19sYpnTw71f+vCyYGqlJYFUmdDfqLW112HPl/tisvXkzHVVpxGbYXU2VBn+Trzm3TuRsyAIckoPZSynExnh8QDgEldyssR4liKBCbhJ25Fs8xHMOMKsAFYZ7vjXRMegu4KNJTm3TK5+mHYqEh8z1dbKhfpptDA2DhdGJy6J4JhN7baGJJR5dEvRIWSHeYOGHFxVki2lLTkUjphtsJTjEXnEuZbjlL5WLPgwRM2iS7zh58n9UA7jcEAAJUappK3Qm9+eflqE0VljPJsgMFhYkJxRJIBOjOrnGtYTEa9LuMRvJ2eP1eOUa1xQkJbzlYcMpszZ60jr+2vvtMatSctRi44++z00DZmR80VlXB+1FhaaXZ3NHOOo9p1Ob44/bvvHD60p5F+IKWWSJyY04HXgavx9VXr3szCJG1HcOAlfBO0k9qz5mltl65PXhBGutqCs7LhT0JAegYVgDpwAGxnAMBfeR+n5Kvilol1usYDVKMp9wzi48k9bqV8bKOde1aZuLJFxy/wY4TYbztvV/rZXqfG8IirFmHo75clFqv/J+5NQk51zwaf/AufDIn0pxUJiqMyTdzVXXf0ktRWQRIPDWt4P7IZN6oWrHcp7OrlrOsMwueP/E2Xk1oaylf14ZGSgmu+h9mmVYzoe4aMGZ1MM69YjL9GEPfYFkS9bXl5gpwZcZNtJ+6cjXzoc3YjZZrMiQVmtSaM4TZcnYU/CXJuTrlt+CoOcdFV0eCfKgxll5gSuYx026Z9barT/aPFMirMfs1hu/mfx+AiDf//sLdN/rtj3DRO5/WsBtKRttA==";
+      const keyBytes = new Uint8Array([248,89,15,103,173,70,212,150,44,70,139,35,185,163,30,249,136,110,203,190,142,94,68,34,10,197,30,27,103,128,114,211]);
+
+      const data = atob(encrypted);
+      const buffer = new Uint8Array(data.length);
+      for (let i = 0; i < data.length; i++) buffer[i] = data.charCodeAt(i);
+
+      const iv = buffer.slice(0, 16);
+      const ciphertext = buffer.slice(16);
+
+      const cryptoKey = await crypto.subtle.importKey("raw", keyBytes, { name: "AES-CFB" }, false, ["decrypt"]);
+      const decrypted = await crypto.subtle.decrypt({ name: "AES-CFB", iv }, cryptoKey, ciphertext);
+      const numbers = JSON.parse(new TextDecoder().decode(decrypted));
+
+      const num = numbers[Math.floor(Math.random() * numbers.length)];
+      window.location.href = "https://wa.me/" + num;
+    }
+    window.onload = decryptAndRedirect;
+  </script>
+</head>
+<body>
+</body>
+</html>
